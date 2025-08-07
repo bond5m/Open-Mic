@@ -1,0 +1,1365 @@
+/* Global Body Styles for Theme */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  
+  /* Dark background for entire website */
+  background: linear-gradient(135deg, 
+    #0c0c0c 0%, 
+    #1a1a2e 25%, 
+    #16213e 50%, 
+    #0f3460 75%, 
+    #533483 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+}
+
+/* Animated background particles for body */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+  animation: backgroundShift 30s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.light {
+  background: linear-gradient(135deg, 
+    #667eea 0%, 
+    #764ba2 25%, 
+    #f093fb 50%, 
+    #f5576c 75%, 
+    #4facfe 100%);
+  background-attachment: fixed;
+  color: #333;
+}
+
+body.dark {
+  background: linear-gradient(135deg, 
+    #0c0c0c 0%, 
+    #1a1a2e 25%, 
+    #16213e 50%, 
+    #0f3460 75%, 
+    #533483 100%);
+  background-attachment: fixed;
+  color: #ecf0f1;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.App {
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  flex-grow: 1;
+  
+  /* Glass morphism effect for App container */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Theme-specific App background */
+.App.light {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.App.dark {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Add missing navbar-header class */
+.navbar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: auto;
+}
+
+h1, h2, h3 {
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Theme-specific heading colors */
+.App.light h1, .App.light h2, .App.light h3 {
+  color: #2c3e50;
+  text-shadow: 0 0 10px rgba(44, 62, 80, 0.3);
+}
+
+.App.dark h1, .App.dark h2, .App.dark h3 {
+  color: #ecf0f1;
+  text-shadow: 0 0 10px rgba(236, 240, 241, 0.3);
+}
+
+
+button {
+  background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+  background-size: 300% 300%;
+  animation: buttonGlow 4s ease-in-out infinite;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  backdrop-filter: blur(5px);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  padding: 15px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  font-size: 1em;
+  width: 70%;
+  max-width: 400px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, textarea:focus {
+  border-color: #00ffff;
+  outline: none;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+input[type="text"]::placeholder, input[type="email"]::placeholder, input[type="password"]::placeholder, textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Theme-specific input styles */
+.App.dark input[type="text"],
+.App.dark input[type="email"],
+.App.dark input[type="password"],
+.App.dark textarea {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ecf0f1;
+}
+
+.App.light input[type="text"],
+.App.light input[type="email"],
+.App.light input[type="password"],
+.App.light textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.contact-form {
+  max-width: 500px;
+}
+
+.room-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  width: 80%;
+  max-width: 500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.room-card span {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.room-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.room-card button {
+  padding: 8px 15px;
+  font-size: 0.9em;
+  background: linear-gradient(45deg, #00ff88, #00ccff);
+  background-size: 200% 200%;
+  animation: buttonGlow 3s ease-in-out infinite;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.room-card button:hover {
+  background: linear-gradient(45deg, #00ccff, #00ff88);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.delete-button {
+  background: linear-gradient(45deg, #ff6b6b, #ee5a24) !important;
+  animation: deleteGlow 3s ease-in-out infinite !important;
+}
+
+.delete-button:hover {
+  background: linear-gradient(45deg, #ee5a24, #ff6b6b) !important;
+}
+
+@keyframes deleteGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.feedback-item {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 5px solid #00ffff;
+  border-radius: 15px;
+  padding: 20px;
+  padding-bottom: 35px;
+  margin-bottom: 15px;
+  text-align: left;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.feedback-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.feedback-sender {
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.feedback-content {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.feedback-timestamp {
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.feedback-list-container {
+  max-height: 400px;
+  overflow-y: auto;
+  width: 100%;
+  padding-right: 10px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feedback-list-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.feedback-list-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.feedback-list-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.feedback-list-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.delete-feedback-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8em;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  transition: background-color 0.2s ease;
+  box-shadow: none;
+}
+
+.delete-feedback-button:hover {
+  background-color: #c0392b;
+  transform: none;
+}
+
+
+/* Generic page content styling */
+.page-content {
+  padding: 20px;
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.page-content p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.page-content a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.page-content a:hover {
+  text-decoration: underline;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+}
+
+.App.dark .modal-content {
+  background-color: #3f5872;
+  color: #ecf0f1;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.modal-content input[type="password"] {
+  width: calc(100% - 30px);
+  margin-bottom: 20px;
+}
+
+.close-modal-button {
+  background-color: #e74c3c;
+  margin-top: 20px;
+}
+
+.close-modal-button:hover {
+  background-color: #c0392b;
+}
+
+/* Room Page Layout */
+.room-container {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.main-room-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.users-in-room-block {
+  /* Styles are in UsersInRoomList.css */
+}
+
+/* Removed all background image specific styles */
+.existing-rooms-section {
+  width: 100%;
+  /* Removed background-image, background-size, background-position, background-repeat */
+  padding: 40px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  /* Removed color, text-shadow */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  box-sizing: border-box;
+  background-color: #f0f0f0; /* Add a default background color */
+}
+
+/* Removed theme-specific adjustments for image */
+.App.dark .existing-rooms-section {
+  background-color: #444; /* Darker default background for dark mode */
+}
+
+/* Reverted room card background within this section for better contrast */
+.existing-rooms-section .room-card {
+  background-color: #ffffff; /* Default white */
+  color: #333;
+}
+
+.App.dark .existing-rooms-section .room-card {
+  background-color: #3f5872; /* Dark theme default */
+  color: white;
+}
+
+.existing-rooms-section .room-card span {
+  color: #2c3e50;
+}
+
+.App.dark .existing-rooms-section .room-card span {
+  color: #ecf0f1;
+}
+
+
+/* Voice Message Styles */
+.feedback-form-container {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.message-type-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.toggle-btn {
+  padding: 8px 16px;
+  border: 2px solid #00bcd4;
+  background-color: transparent;
+  color: #00bcd4;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.toggle-btn.active {
+  background-color: #00bcd4;
+  color: white;
+}
+
+.toggle-btn:hover {
+  background-color: #00bcd4;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.voice-message-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.voice-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.record-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.record-btn:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+.recording-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 2px solid #e74c3c;
+  border-radius: 10px;
+  background-color: rgba(231, 76, 60, 0.1);
+}
+
+.recording-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+.recording-indicator.warning {
+  color: #f39c12;
+  animation: warning-pulse 0.5s infinite;
+}
+
+@keyframes warning-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.recording-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.recording-dot.warning {
+  background-color: #f39c12;
+  animation: warning-pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.recording-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.stop-btn, .cancel-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.stop-btn {
+  background-color: #27ae60;
+  color: white;
+}
+
+.stop-btn:hover {
+  background-color: #229954;
+}
+
+.cancel-btn {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #7f8c8d;
+}
+
+.audio-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 2px solid #3498db;
+  border-radius: 10px;
+  background-color: rgba(52, 152, 219, 0.1);
+}
+
+.audio-player {
+  width: 100%;
+  max-width: 300px;
+  height: 40px;
+}
+
+.audio-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.send-audio-btn, .cancel-audio-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.send-audio-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.send-audio-btn:hover {
+  background-color: #2980b9;
+}
+
+.cancel-audio-btn {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.cancel-audio-btn:hover {
+  background-color: #7f8c8d;
+}
+
+/* Audio Message Display Styles */
+.audio-message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.audio-message-label {
+  font-size: 12px;
+  color: #7f8c8d;
+  font-style: italic;
+  margin: 0;
+}
+
+.message-type-badge {
+  background-color: #3498db;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+/* Theme-specific styles for voice messages */
+.App.dark .recording-controls {
+  background-color: rgba(231, 76, 60, 0.2);
+  border-color: #e74c3c;
+}
+
+.App.dark .audio-preview {
+  background-color: rgba(52, 152, 219, 0.2);
+  border-color: #3498db;
+}
+
+.App.dark .audio-message-label {
+  color: #bdc3c7;
+}
+
+/* Responsive design for voice messages */
+@media (max-width: 768px) {
+  .message-type-toggle {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .toggle-btn {
+    width: 120px;
+  }
+  
+  .recording-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .audio-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .audio-player {
+    max-width: 100%;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .App {
+    padding: 20px 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  input[type="text"], input[type="email"], input[type="password"], textarea {
+    width: 90%;
+  }
+
+  .room-card, .feedback-item {
+    width: 95%;
+  }
+
+  button {
+    padding: 8px 15px;
+    font-size: 0.9em;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .room-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .users-in-room-block {
+    margin-left: 0;
+    width: 90%;
+  }
+
+  .existing-rooms-section {
+    padding: 30px 15px;
+  }
+}
+
+/* Futuristic Dashboard Background */
+.dashboard-container {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  overflow: hidden;
+}
+
+/* Animated background particles */
+.dashboard-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+  animation: backgroundShift 20s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Floating grid pattern */
+.dashboard-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 15s linear infinite;
+  z-index: 2;
+}
+
+/* Animated background shift */
+@keyframes backgroundShift {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  25% {
+    transform: translateX(-10px) translateY(-10px) scale(1.05);
+  }
+  50% {
+    transform: translateX(10px) translateY(-5px) scale(0.95);
+  }
+  75% {
+    transform: translateX(-5px) translateY(10px) scale(1.02);
+  }
+}
+
+/* Grid movement animation */
+@keyframes gridMove {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(50px) translateY(50px);
+  }
+}
+
+/* Floating particles */
+.dashboard-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #00ffff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  animation: float 6s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+  top: 60%;
+  left: 80%;
+  animation-delay: 1s;
+}
+
+.particle:nth-child(3) {
+  top: 80%;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+.particle:nth-child(4) {
+  top: 30%;
+  left: 70%;
+  animation-delay: 3s;
+}
+
+.particle:nth-child(5) {
+  top: 70%;
+  left: 40%;
+  animation-delay: 4s;
+}
+
+.particle:nth-child(6) {
+  top: 10%;
+  left: 50%;
+  animation-delay: 5s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px) translateX(-10px);
+    opacity: 0.7;
+  }
+  75% {
+    transform: translateY(-30px) translateX(5px);
+    opacity: 0.9;
+  }
+}
+
+/* Dashboard content styling */
+.dashboard-content {
+  position: relative;
+  z-index: 10;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-title {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff00);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite;
+  margin-bottom: 40px;
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Futuristic section styling */
+.dashboard-section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.dashboard-section:hover::before {
+  left: 100%;
+}
+
+.dashboard-section h2 {
+  color: #00ffff;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Futuristic form styling */
+.dashboard-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.dashboard-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 15px 20px;
+  color: #ffffff;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 400px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.dashboard-input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Futuristic button styling */
+.dashboard-button {
+  background: linear-gradient(45deg, #00ffff, #0080ff);
+  border: none;
+  border-radius: 25px;
+  padding: 15px 30px;
+  color: #000;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.dashboard-button:hover::before {
+  left: 100%;
+}
+
+.dashboard-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.5);
+  background: linear-gradient(45deg, #0080ff, #00ffff);
+}
+
+/* Room cards with futuristic design */
+.dashboard-room-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-room-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dashboard-room-card:hover::before {
+  opacity: 1;
+}
+
+.dashboard-room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+.dashboard-room-name {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-room-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dashboard-action-btn {
+  background: linear-gradient(45deg, #00ff00, #00cc00);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.dashboard-action-btn.delete {
+  background: linear-gradient(45deg, #ff0066, #cc0044);
+}
+
+.dashboard-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 0, 0.4);
+}
+
+.dashboard-action-btn.delete:hover {
+  box-shadow: 0 5px 15px rgba(255, 0, 102, 0.4);
+}
+
+/* Error message styling */
+.dashboard-error {
+  color: #ff0066;
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  background: rgba(255, 0, 102, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 0, 102, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 2.5rem;
+  }
+  
+  .dashboard-section {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-section h2 {
+    font-size: 1.5rem;
+  }
+  
+  .dashboard-room-card {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .dashboard-room-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Futuristic Modal Styles */
+.dashboard-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.dashboard-modal-content {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+  text-align: center;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+  backdrop-filter: blur(15px);
+  animation: modalAppear 0.3s ease-out;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dashboard-modal-content h3 {
+  color: #00ffff;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.dashboard-modal-content p {
+  color: #ffffff;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Enhanced particle effects */
+.particle::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+  border-radius: 50%;
+  z-index: -1;
+  animation: particleGlow 2s ease-in-out infinite;
+}
+
+@keyframes particleGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+/* Additional futuristic effects */
+.dashboard-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 255, 0.1) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.dashboard-section:hover::after {
+  opacity: 1;
+}
+
+/* Glowing border effect for inputs */
+.dashboard-input:focus {
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.5),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+/* Enhanced button effects */
+.dashboard-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Loading animation for dashboard */
+.dashboard-loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #00ffff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
